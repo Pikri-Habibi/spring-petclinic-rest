@@ -28,7 +28,7 @@ jobs:
           java-version: '21'
           cache: maven
 
-      - uses: SonarSource/sonarqube-auth-action@v1
+      - uses: SonarSource/sonarqube-auth-action@v1.2
         id: auth
 
       - name: Build and analyze with Maven
