@@ -26,14 +26,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: maven
 
-      - uses: SonarSource/sonarqube-auth-action@v1.2
+      - uses: SonarSource/sonarqube-auth-action@v1
         id: auth
-        
+
       - name: Build and analyze with Maven
         run: >
           .\mvnw.cmd -B clean verify
           org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
-          -Dsonar.organization=pikri-habibi
-          -Dsonar.projectKey=Pikri-Habibi_spring-petclinic-rest
+          -Dsonar.organization=${{ steps.auth.outputs.organization }}
+          -Dsonar.projectKey=${{ steps.auth.outputs.project-key }}
           -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
